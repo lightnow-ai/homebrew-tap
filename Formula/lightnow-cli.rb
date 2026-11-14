@@ -3,8 +3,8 @@ class LightnowCli < Formula
 
   desc "Command-line interface for LightNow MCP configuration"
   homepage "https://github.com/lightnow-ai/lightnow-cli"
-  url "https://files.pythonhosted.org/packages/68/75/ee888b2994801fe2608d92b90a035e53c04a07500e4b608fd57300524205/lightnow_cli-1.7.0.tar.gz"
-  sha256 "59807b96fffa217c9693cfb80eed488a22576d16465baf5d21ffabd4e057dc7f"
+  url "https://files.pythonhosted.org/packages/65/d3/781ebb8ec9d5d7d8a2e829af738da1b2bf9d69a5020caf351725f4ae07b1/lightnow_cli-1.7.1.tar.gz"
+  sha256 "db53b8bb9c53e02d3346ebf3f54ebaa7bad2a2f68a8126d320b8b9d88a114062"
   license "Apache-2.0"
 
   depends_on "rust" => :build
