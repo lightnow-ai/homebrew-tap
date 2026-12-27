@@ -11,6 +11,8 @@ class LightnowCli < Formula
   depends_on "libyaml"
   depends_on "python@3.13"
 
+  conflicts_with "lightnow-proxy", because: "both install the lightnow command"
+
   resource "annotated-doc" do
     url "https://files.pythonhosted.org/packages/0f/6e/a61e86e43bb6039b31a33a8f5fba76fe1cdacf3661e7b9756d4ff1b28cdc/annotated_doc-0.0.6.tar.gz"
     sha256 "7969bb69912085b2285849c0dcac0b4b374fd180c13cf10a87f284ffcf347bbf"
