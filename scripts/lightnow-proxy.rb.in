@@ -1,0 +1,38 @@
+class LightnowProxy < Formula
+  include Language::Python::Virtualenv
+
+  desc "LightNow client for MCP Gateway and AI Gateway"
+  homepage "https://github.com/lightnow-ai/lightnow-proxy"
+  url "@WHEEL@", using: :nounzip
+  version "@VERSION@"
+  sha256 "@SHA256@"
+  # Apache-2.0 client with a separately licensed native inspection engine.
+  license :cannot_represent
+
+  depends_on arch: :arm64
+  depends_on "libyaml"
+  depends_on macos: :sonoma
+  depends_on "python@3.13"
+
+  conflicts_with "lightnow-cli", because: "both install the lightnow command"
+
+  # Preserve the signed @rpath install name of the native engine.
+  preserve_rpath
+
+@RESOURCES@
+
+  def install
+    virtualenv_create(libexec, "python3.13", system_site_packages: false)
+    resources.each { |resource| resource.stage buildpath }
+    system "python3.13", "-m", "pip", "--python=#{libexec}/bin/python", "install",
+           *std_pip_args(prefix: false), "--no-index", *buildpath.glob("*.whl")
+    system "python3.13", "-m", "pip", "--python=#{libexec}/bin/python", "check"
+    bin.install_symlink libexec/"bin/lightnow"
+  end
+
+  test do
+    assert_match version.to_s, shell_output("#{bin}/lightnow --version")
+    assert_match "gateway", shell_output("#{bin}/lightnow gateway --help")
+    refute_path_exists bin/"lightnow-proxy"
+  end
+end

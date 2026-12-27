@@ -28,7 +28,7 @@ concurrency:
 jobs:
   update:
     name: Update ${{ github.event.client_payload.formula || inputs.formula }}
-    runs-on: macos-15
+    runs-on: macos-26
     env:
       FORMULA: ${{ github.event.client_payload.formula || inputs.formula }}
       VERSION: ${{ github.event.client_payload.version || inputs.version }}
@@ -49,6 +49,16 @@ jobs:
           mkdir -p "$(dirname "$tap_dir")"
           ln -s "$GITHUB_WORKSPACE" "$tap_dir"
           brew trust --tap lightnow-ai/tap
+
+      - name: Select Python for the native wheel resolver
+        if: env.FORMULA == 'lightnow-proxy' && !startsWith(env.VERSION, '1.')
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+
+      - name: Install pip with dependency cooldown support
+        if: env.FORMULA == 'lightnow-proxy' && !startsWith(env.VERSION, '1.')
+        run: python3.13 -m pip install --upgrade 'pip>=26.2'
 
       - name: Generate formula from published package
         run: scripts/update-formula.sh "$FORMULA" "$VERSION"
@@ -72,7 +82,7 @@ jobs:
           fi
           git config user.name "lightnow-release-bot"
           git config user.email "development@lightnow.ai"
-          git add "Formula/${FORMULA}.rb" releases.json
+          git add "Formula/${FORMULA}.rb" Formula/lightnow-cli.rb releases.json
           git commit -m "chore(formula): update ${FORMULA} to ${VERSION}"
           for attempt in 1 2 3; do
             git fetch origin main

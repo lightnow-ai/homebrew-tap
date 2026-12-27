@@ -22,10 +22,20 @@ def version_tuple(value: str) -> tuple[int, int, int]:
 def formula_version(root: Path, package: str) -> str:
     formula = (root / "Formula" / f"{package}.rb").read_text()
     normalized = package.replace("-", "_")
-    match = re.search(rf"/{normalized}-([0-9]+\.[0-9]+\.[0-9]+)\.tar\.gz\"", formula)
-    if match is None:
+    match = re.search(
+        rf'^  url "[^"]+/{normalized}-([0-9]+\.[0-9]+\.[0-9]+)([^"]+)"(.*)$',
+        formula, re.MULTILINE,
+    )
+    if not match:
         raise ValueError(f"could not determine {package} version from its formula")
-    return match.group(1)
+    version, suffix, options = match.groups()
+    if package == "lightnow-proxy" and version_tuple(version)[0] >= 2:
+        if (suffix != "-cp311-abi3-macosx_14_0_arm64.whl" or options != ", using: :nounzip"
+                or f'  version "{version}"\n' not in formula):
+            raise ValueError("expected the matching native macOS ARM64 proxy wheel")
+    elif suffix != ".tar.gz":
+        raise ValueError(f"expected a source archive for {package}")
+    return version
 
 
 def load_catalog(root: Path) -> dict[str, object]:
