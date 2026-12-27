@@ -1,14 +1,10 @@
 # Homebrew Tap for LightNow
 
-This repository publishes public Homebrew formulas:
-
-- `lightnow-cli`
-- `lightnow-proxy`
-
-Both formulas are generated from the corresponding published PyPI source
-distribution. A successful package release dispatches a formula update to this
-repository; the update is committed only after Homebrew audit, source install,
-and formula tests pass.
+LightNow Proxy 2.x installs the `lightnow` command for MCP Gateway and AI
+Gateway. It uses the published CPython ABI3 wheel for macOS 14 or later on
+Apple silicon. The tap pins its Python 3.13 dependencies as wheels.
+The legacy `lightnow-cli` formula and earlier proxy versions use source
+distributions. Only one formula can provide the `lightnow` command at a time.
 
 `releases.json` is the machine-readable catalog used by LightNow clients. It is
 advanced only after the matching Homebrew formula has passed those checks, so a
@@ -16,14 +12,7 @@ listed version is ready for every supported installation channel.
 
 ## User Install Commands
 
-Install the LightNow CLI:
-
-```sh
-brew tap lightnow-ai/tap
-brew install lightnow-cli
-```
-
-Install the LightNow Local Proxy:
+Install the LightNow client for MCP Gateway and AI Gateway:
 
 ```sh
 brew tap lightnow-ai/tap
@@ -35,9 +24,8 @@ brew install lightnow-proxy
 1. `lightnow-cli` or `lightnow-proxy` publishes its package to PyPI.
 2. The release workflow sends a `python-release-published` repository dispatch
    containing the formula and exact version.
-3. `.github/workflows/update-formula.yml` verifies that the PyPI source
-   distribution exists, regenerates the formula URL, checksum, and Python
-   resources, then runs:
+3. `.github/workflows/update-formula.yml` verifies the published PyPI artifact,
+   regenerates the formula URL, checksum and Python resources, then runs:
    ```sh
    brew style <formula>
    brew audit --strict --online <formula>

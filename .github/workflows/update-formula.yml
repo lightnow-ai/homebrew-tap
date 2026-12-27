@@ -50,6 +50,16 @@ jobs:
           ln -s "$GITHUB_WORKSPACE" "$tap_dir"
           brew trust --tap lightnow-ai/tap
 
+      - name: Select Python for the native wheel resolver
+        if: env.FORMULA == 'lightnow-proxy' && !startsWith(env.VERSION, '1.')
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+
+      - name: Install pip with dependency cooldown support
+        if: env.FORMULA == 'lightnow-proxy' && !startsWith(env.VERSION, '1.')
+        run: python3.13 -m pip install --upgrade 'pip>=26.2'
+
       - name: Generate formula from published package
         run: scripts/update-formula.sh "$FORMULA" "$VERSION"
 

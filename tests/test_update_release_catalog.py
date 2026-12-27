@@ -57,6 +57,24 @@ class ReleaseCatalogTest(unittest.TestCase):
             "1.4.3",
         )
 
+    def test_native_formula_requires_macos_arm64_wheel(self) -> None:
+        path = self.root / "Formula/lightnow-proxy.rb"
+        native = (
+            '  url "https://example.test/lightnow_proxy-2.0.0-cp311-abi3-macosx_14_0_arm64.whl", using: :nounzip\n'
+            '  version "2.0.0"\n'
+        )
+        for invalid in (native.replace("arm64", "x86_64"), native.replace("cp311", "cp310"),
+                        native.replace('version "2.0.0"', 'version "2.0.1"')):
+            path.write_text(invalid)
+            with self.assertRaises(ValueError):
+                catalog.update_catalog(self.root, "lightnow-proxy", "2.0.0")
+        self.write_formula("lightnow-proxy", "2.0.0")
+        with self.assertRaises(ValueError):
+            catalog.update_catalog(self.root, "lightnow-proxy", "2.0.0")
+        path.write_text(native)
+        self.assertTrue(catalog.update_catalog(self.root, "lightnow-proxy", "2.0.0"))
+        catalog.check_catalog(self.root)
+
     def test_update_refuses_downgrade(self) -> None:
         self.write_formula("lightnow-proxy", "1.4.1")
         with self.assertRaisesRegex(ValueError, "downgrade"):
