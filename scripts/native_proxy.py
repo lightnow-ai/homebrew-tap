@@ -10,6 +10,7 @@ from pathlib import Path
 
 TEMPLATE = Path(__file__).with_name("lightnow-proxy.rb.in")
 FORMULA = TEMPLATE.parents[1] / "Formula/lightnow-proxy.rb"
+CLI = FORMULA.with_name("lightnow-cli.rb")
 SUFFIX = "-cp311-abi3-macosx_14_0_arm64.whl"
 
 
@@ -77,7 +78,14 @@ def main(version, current, old_url, old_sha):
         "--ignore-installed", "--dry-run", "--only-binary=:all:", "--platform=macosx_14_0_arm64",
         "--uploaded-prior-to=P1D", "--report=-", f"{url}#sha256={digest}",
     ])
-    FORMULA.write_text(render(version, url, digest, json.loads(output)))
+    formula = render(version, url, digest, json.loads(output))
+    # Only the native proxy shares its executable with the standalone CLI.
+    cli = CLI.read_text()
+    conflict = '  conflicts_with "lightnow-proxy", because: "both install the lightnow command"\n\n'
+    if conflict not in cli:
+        start = cli.index("  resource ")
+        CLI.write_text(cli[:start] + conflict + cli[start:])
+    FORMULA.write_text(formula)
 
 
 if __name__ == "__main__":

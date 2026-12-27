@@ -82,7 +82,7 @@ jobs:
           fi
           git config user.name "lightnow-release-bot"
           git config user.email "development@lightnow.ai"
-          git add "Formula/${FORMULA}.rb" releases.json
+          git add "Formula/${FORMULA}.rb" Formula/lightnow-cli.rb releases.json
           git commit -m "chore(formula): update ${FORMULA} to ${VERSION}"
           for attempt in 1 2 3; do
             git fetch origin main

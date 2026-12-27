@@ -52,10 +52,14 @@ class NativeProxyTest(unittest.TestCase):
               patch.object(native.sys, "platform", "darwin"), patch.object(native.sys, "version_info", (3, 13)),
               patch.object(native.platform, "machine", return_value="arm64"),
               patch.object(native.subprocess, "check_output", return_value=json.dumps(report)) as resolve,
-              patch.object(native, "FORMULA") as output):
+              patch.object(native, "CLI") as cli, patch.object(native, "FORMULA") as output):
+            cli.read_text.return_value = '  resource "dep" do\n'
             native.main("2.0.0", "1.12.3", "", "")
             self.assertIn(f"{url}#sha256={digest}", resolve.call_args.args[0])
             formula, = output.write_text.call_args.args
+            self.assertIn('conflicts_with "lightnow-cli"', formula)
+            updated, = cli.write_text.call_args.args
+            self.assertIn('conflicts_with "lightnow-proxy"', updated)
             for source, sha in [(url, digest), (dependency, "2" * 64)]:
                 self.assertIn(f'url "{source}", using: :nounzip', formula)
                 self.assertIn(f'sha256 "{sha}"', formula)
