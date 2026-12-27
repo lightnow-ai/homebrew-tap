@@ -28,7 +28,7 @@ concurrency:
 jobs:
   update:
     name: Update ${{ github.event.client_payload.formula || inputs.formula }}
-    runs-on: macos-15
+    runs-on: macos-26
     env:
       FORMULA: ${{ github.event.client_payload.formula || inputs.formula }}
       VERSION: ${{ github.event.client_payload.version || inputs.version }}
