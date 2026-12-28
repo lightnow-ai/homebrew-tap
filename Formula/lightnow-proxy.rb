@@ -3,9 +3,9 @@ class LightnowProxy < Formula
 
   desc "LightNow client for MCP Gateway and AI Gateway"
   homepage "https://github.com/lightnow-ai/lightnow-proxy"
-  url "https://files.pythonhosted.org/packages/8d/dc/779b2979600721e932fcb5d392dd6f65e8210642e188c413c2d6124b503c/lightnow_proxy-2.0.0-cp311-abi3-macosx_14_0_arm64.whl", using: :nounzip
-  version "2.0.0"
-  sha256 "ad193e21f446c93cf71118c1c8f73498e0977c7e95b9bfc385b7cb9c59d62c1f"
+  url "https://files.pythonhosted.org/packages/c3/d3/a27c4a7f7637bb4b7b62ffee3c95f3a5d9dc259e7018cf13ff89f95c6728/lightnow_proxy-2.0.1-cp311-abi3-macosx_14_0_arm64.whl", using: :nounzip
+  version "2.0.1"
+  sha256 "47432d665dd989c3042b48e505993cd12640e0054312c9efd09427f14a025e61"
   # Apache-2.0 client with a separately licensed native inspection engine.
   license :cannot_represent
 
@@ -360,8 +360,8 @@ class LightnowProxy < Formula
   end
 
   resource "sse-starlette" do
-    url "https://files.pythonhosted.org/packages/5d/79/8c3013eaa33ebb0b9fb4c809f62863347e996eba5028f45548ae925dc5ab/sse_starlette-4.0.3-py3-none-any.whl", using: :nounzip
-    sha256 "bc6cd3ba338313a10e4c44329e4ae1382d95e86bc6ea1349db3c390eef033384"
+    url "https://files.pythonhosted.org/packages/19/85/a2172fa76f52ed61a6d81b7a9e4762f4d0de4fc1bbcb01d3950d0dacea99/sse_starlette-5.0.0-py3-none-any.whl", using: :nounzip
+    sha256 "b661fdea3bca44a2f5e3c0bfdcdab74437ae2562351e65dd14322acbe27608fd"
   end
 
   resource "starlette" do
