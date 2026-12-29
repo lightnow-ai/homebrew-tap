@@ -3,9 +3,9 @@ class LightnowProxy < Formula
 
   desc "LightNow client for MCP Gateway and AI Gateway"
   homepage "https://github.com/lightnow-ai/lightnow-proxy"
-  url "https://files.pythonhosted.org/packages/c3/d3/a27c4a7f7637bb4b7b62ffee3c95f3a5d9dc259e7018cf13ff89f95c6728/lightnow_proxy-2.0.1-cp311-abi3-macosx_14_0_arm64.whl", using: :nounzip
-  version "2.0.1"
-  sha256 "47432d665dd989c3042b48e505993cd12640e0054312c9efd09427f14a025e61"
+  url "https://files.pythonhosted.org/packages/d0/e3/fb2db4a5c0153fae7ef5ec7a768962fbb822c52cfa12bcafcf96078b5b80/lightnow_proxy-2.0.2-cp311-abi3-macosx_14_0_arm64.whl", using: :nounzip
+  version "2.0.2"
+  sha256 "fa9e485800213a51d3dac4ee9f57962c3e44eb3d4fbf8855258119fe4c4f2326"
   # Apache-2.0 client with a separately licensed native inspection engine.
   license :cannot_represent
 
@@ -25,8 +25,8 @@ class LightnowProxy < Formula
   end
 
   resource "annotated-types" do
-    url "https://files.pythonhosted.org/packages/99/91/8acff4f5e50511b911bbccb72b8628a49c68ce14148cd9f6431094859a90/annotated_types-0.8.0-py3-none-any.whl", using: :nounzip
-    sha256 "f072f4d804ea359e4eaf198b1af7a8b0943881a87f31bb764f8bf219bb9419e0"
+    url "https://files.pythonhosted.org/packages/55/0d/2169574afa94e34f477ceba1e739ae508ddc920b8a54c9e8fa6427054fda/annotated_types-0.9.0-py3-none-any.whl", using: :nounzip
+    sha256 "aaec44242fa1ca64010f6ee8b9f5c19108ad9d0ffed1bdf51a6676c639261ed0"
   end
 
   resource "anyio" do
@@ -120,8 +120,8 @@ class LightnowProxy < Formula
   end
 
   resource "grpcio" do
-    url "https://files.pythonhosted.org/packages/8b/9e/7b6f98bb2fc8149ad81e0b2f18ec61a2df88cb4525a41b9dd13af09c3c4a/grpcio-1.86.0-cp313-cp313-macosx_11_0_universal2.whl", using: :nounzip
-    sha256 "6cad3d405f2e6e4d2d3fbfe067bd9831cc1e90a7425c759534ff7ce4d60721b0"
+    url "https://files.pythonhosted.org/packages/e5/16/ac2ddc89c8b16548f88274d0354b5de210fc7d7235822acf0bcebb93921c/grpcio-1.86.1-cp313-cp313-macosx_11_0_universal2.whl", using: :nounzip
+    sha256 "4f36d0b731a598db5225d8dc35af42d64b20b2868a8f92fc1c288e33a02d2e2a"
   end
 
   resource "h11" do
@@ -135,8 +135,8 @@ class LightnowProxy < Formula
   end
 
   resource "httpcore2" do
-    url "https://files.pythonhosted.org/packages/83/18/be7c49a7aa79290e42d8458b6d011d6f10f08f5d2f610fe9a35ed973cf60/httpcore2-2.18.2-py3-none-any.whl", using: :nounzip
-    sha256 "cd1679a427a9ae15145b8c5489d38f1a2e3eaf800c6172ad5047c4eb0fececf9"
+    url "https://files.pythonhosted.org/packages/c5/20/f1cade0faad08b4936dc1aa66b0d3b1525a7d8370b5348ff79367c274f32/httpcore2-2.18.3-py3-none-any.whl", using: :nounzip
+    sha256 "c954cda42cc5fc2b8ba7c1111135be79f063627b3b32e71c399c1b48b1d4dbc7"
   end
 
   resource "httptools" do
@@ -150,8 +150,8 @@ class LightnowProxy < Formula
   end
 
   resource "httpx2" do
-    url "https://files.pythonhosted.org/packages/89/cf/47238c5b6763fb4467dd13e2b5a2c17b95bf96838280421a8f9818655c9b/httpx2-2.18.2-py3-none-any.whl", using: :nounzip
-    sha256 "fd5a5442460e9ee9ca8c20cb8a804353a6405b53ede0deb63eecc530e357acc9"
+    url "https://files.pythonhosted.org/packages/72/40/042b447f677650e3296a3740bc7419209c7159d931c9ad033b8f98158e60/httpx2-2.18.3-py3-none-any.whl", using: :nounzip
+    sha256 "8ea5f3a6ba1a0d6ad0f16d4de980a465e9bdeec9280d7c070489a83e08286c64"
   end
 
   resource "idna" do
@@ -240,8 +240,8 @@ class LightnowProxy < Formula
   end
 
   resource "protobuf" do
-    url "https://files.pythonhosted.org/packages/32/72/98342feb672507c8f3a69e34b4fa8961f608edba5c1a48a6f47156d92cb5/protobuf-7.36.2-cp310-abi3-macosx_10_9_universal2.whl", using: :nounzip
-    sha256 "cbc70b17ee27e28894c7fee8bb04be1abead49e936bc70eb60052531eee2079e"
+    url "https://files.pythonhosted.org/packages/53/e5/f82eb3a0ea14f7894eaa586320f3b62765365c2b49de1669836f2bc1f697/protobuf-7.37.0-cp310-abi3-macosx_10_9_universal2.whl", using: :nounzip
+    sha256 "707d3e47a92fa0756dba406fef964afd19b43983dbeb95fda408c9915b78cd18"
   end
 
   resource "pycparser" do
@@ -450,8 +450,8 @@ class LightnowProxy < Formula
   end
 
   resource "xds-protos" do
-    url "https://files.pythonhosted.org/packages/5f/ad/e9effa260001c270a7f8ec34a123b686fdc0cb8b6a25ababefec7640f292/xds_protos-1.86.0-py3-none-any.whl", using: :nounzip
-    sha256 "6460786c8370a04f84945488821a1d2365f02596b0f556825b83d6bb3092c962"
+    url "https://files.pythonhosted.org/packages/8a/09/dd55d2b55b377c3fa866d1f7d998085862d49145cb07187449b142dd10fc/xds_protos-1.86.1-py3-none-any.whl", using: :nounzip
+    sha256 "690814156759e65a28b4f595d8dd4ec2f91d171c0efdb65624e150e892ce961f"
   end
 
   def install
