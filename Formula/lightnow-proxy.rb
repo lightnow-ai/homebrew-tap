@@ -3,9 +3,9 @@ class LightnowProxy < Formula
 
   desc "LightNow client for MCP Gateway and AI Gateway"
   homepage "https://github.com/lightnow-ai/lightnow-proxy"
-  url "https://files.pythonhosted.org/packages/d0/e3/fb2db4a5c0153fae7ef5ec7a768962fbb822c52cfa12bcafcf96078b5b80/lightnow_proxy-2.0.2-cp311-abi3-macosx_14_0_arm64.whl", using: :nounzip
-  version "2.0.2"
-  sha256 "fa9e485800213a51d3dac4ee9f57962c3e44eb3d4fbf8855258119fe4c4f2326"
+  url "https://files.pythonhosted.org/packages/a9/4d/c2627b7638632524565e4f81f42f0bd9aa3b14901feca5798158694d6f82/lightnow_proxy-2.1.0-cp311-abi3-macosx_14_0_arm64.whl", using: :nounzip
+  version "2.1.0"
+  sha256 "2806f527a1470964f42b5f41ed8eefb0550216773daef4e7ecd4b8d1b812536a"
   # Apache-2.0 client with a separately licensed native inspection engine.
   license :cannot_represent
 
@@ -30,13 +30,13 @@ class LightnowProxy < Formula
   end
 
   resource "anyio" do
-    url "https://files.pythonhosted.org/packages/a9/16/7757fb84c819accc7d7e9af5291b261e4abb8627ee040f99e7d35ef2457a/anyio-4.16.0-py3-none-any.whl", using: :nounzip
-    sha256 "c66ae634e0b8228396b801741beb3294326d4b6102f7bba4041c0dfb58c29026"
+    url "https://files.pythonhosted.org/packages/7f/91/e3093099b1b5fc519da2d0a3c08068408f0e9693481ae7bce5ccfd444280/anyio-4.17.0-py3-none-any.whl", using: :nounzip
+    sha256 "211f4001d0faeb9c51acbb0555f063aa074a1b19f93ae577af258c1a4b6db765"
   end
 
   resource "attrs" do
-    url "https://files.pythonhosted.org/packages/64/b4/17d4b0b2a2dc85a6df63d1157e028ed19f90d4cd97c36717afef2bc2f395/attrs-26.1.0-py3-none-any.whl", using: :nounzip
-    sha256 "c647aa4a12dfbad9333ca4e71fe62ddc36f4e63b2d260a37a8b83d2f043ac309"
+    url "https://files.pythonhosted.org/packages/92/bc/6d77147126e7a81d55e070bd81afc89fdfaf515864afa20c1c63c4b9188b/attrs-26.2.0-py3-none-any.whl", using: :nounzip
+    sha256 "8ce5fc34601b12750c76ec11f80e940ae90a292b2f881d7f20a2a5a7a6a5f410"
   end
 
   resource "authlib" do
@@ -135,8 +135,8 @@ class LightnowProxy < Formula
   end
 
   resource "httpcore2" do
-    url "https://files.pythonhosted.org/packages/c5/20/f1cade0faad08b4936dc1aa66b0d3b1525a7d8370b5348ff79367c274f32/httpcore2-2.18.3-py3-none-any.whl", using: :nounzip
-    sha256 "c954cda42cc5fc2b8ba7c1111135be79f063627b3b32e71c399c1b48b1d4dbc7"
+    url "https://files.pythonhosted.org/packages/86/b8/0cc4999437049af13d0e41c74d4ba1e5aa43bae7ae8f3cc0897b9bdd21fa/httpcore2-2.18.4-py3-none-any.whl", using: :nounzip
+    sha256 "e9f94085143ae194800c2bc0278a4be9e313cab3924ee456471f3fd05145cc4e"
   end
 
   resource "httptools" do
@@ -150,8 +150,8 @@ class LightnowProxy < Formula
   end
 
   resource "httpx2" do
-    url "https://files.pythonhosted.org/packages/72/40/042b447f677650e3296a3740bc7419209c7159d931c9ad033b8f98158e60/httpx2-2.18.3-py3-none-any.whl", using: :nounzip
-    sha256 "8ea5f3a6ba1a0d6ad0f16d4de980a465e9bdeec9280d7c070489a83e08286c64"
+    url "https://files.pythonhosted.org/packages/10/41/186d361f3384ed64a0c7c915e0568ecfbe98e63d6494f62a912b4038f572/httpx2-2.18.4-py3-none-any.whl", using: :nounzip
+    sha256 "4927c24567c854a0dc8b36fdfad0c112145d201b6471da55e033bb12a1a7f689"
   end
 
   resource "idna" do
@@ -360,8 +360,8 @@ class LightnowProxy < Formula
   end
 
   resource "sse-starlette" do
-    url "https://files.pythonhosted.org/packages/19/85/a2172fa76f52ed61a6d81b7a9e4762f4d0de4fc1bbcb01d3950d0dacea99/sse_starlette-5.0.0-py3-none-any.whl", using: :nounzip
-    sha256 "b661fdea3bca44a2f5e3c0bfdcdab74437ae2562351e65dd14322acbe27608fd"
+    url "https://files.pythonhosted.org/packages/a4/e8/b412574d156627f6f5af0a42a2c4018a0559b6986f80157c6cca1e0299e7/sse_starlette-5.0.1-py3-none-any.whl", using: :nounzip
+    sha256 "1304e33a72c74c4f226f8dd14a4954906689d0e634c56d9a047f53b0096e3dd3"
   end
 
   resource "starlette" do
@@ -395,8 +395,8 @@ class LightnowProxy < Formula
   end
 
   resource "typer" do
-    url "https://files.pythonhosted.org/packages/8f/1a/2e6a4175e32b1761f722d58d0cabcf3120ba4b6f36d83600d93c67a299d8/typer-0.30.1-py3-none-any.whl", using: :nounzip
-    sha256 "598887a1a4367d0d2ff3d94006e35a60acd410a6911c63d1df4250e70391b0bd"
+    url "https://files.pythonhosted.org/packages/44/b5/7049c6c34a47875a6d5860ed395a4750f1ca8bbacb9b95b9eb1cc184e236/typer-0.35.0-py3-none-any.whl", using: :nounzip
+    sha256 "4c7dfb45d9c21c77873d92bbe2f43d0f13d32a5ecfe4c4ba9fa54c287ecd640e"
   end
 
   resource "typing-extensions" do

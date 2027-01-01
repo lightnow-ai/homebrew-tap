@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-29T11:11:48Z",
+  "generated_at": "2027-01-01T20:35:26Z",
   "packages": {
     "lightnow-cli": {
       "version": "1.7.1"
     },
     "lightnow-proxy": {
-      "version": "2.0.2"
+      "version": "2.1.0"
     }
   }
 }
